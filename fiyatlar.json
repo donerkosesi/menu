@@ -26,17 +26,17 @@
   {
    "id": "lavas",
    "ad": "Ekstra lavaş",
-   "fiyat": null
+   "fiyat": 20
   },
   {
    "id": "kasar",
    "ad": "Ekstra kaşar",
-   "fiyat": null
+   "fiyat": 30
   },
   {
    "id": "cheddar",
    "ad": "Ekstra cheddar",
-   "fiyat": null
+   "fiyat": 30
   }
  ],
  "kategoriler": [
@@ -88,7 +88,7 @@
     },
     {
      "ad": "200 gr",
-     "fiyat": null
+     "fiyat": 350
     }
    ],
    "icindekiler": [
@@ -151,7 +151,7 @@
     },
     {
      "ad": "200 gr",
-     "fiyat": null
+     "fiyat": 380
     }
    ],
    "icindekiler": [
@@ -187,7 +187,7 @@
     },
     {
      "ad": "200 gr",
-     "fiyat": null
+     "fiyat": 380
     }
    ],
    "icindekiler": [
@@ -223,7 +223,7 @@
     },
     {
      "ad": "200 gr",
-     "fiyat": null
+     "fiyat": 380
     }
    ],
    "icindekiler": [
@@ -454,7 +454,7 @@
     },
     {
      "ad": "1 L",
-     "fiyat": null
+     "fiyat": 100
     }
    ]
   },
@@ -517,7 +517,7 @@
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Bardak",
+     "ad": "Pet",
      "fiyat": 45
     }
    ]
@@ -529,7 +529,7 @@
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Bardak",
+     "ad": "Pet",
      "fiyat": 50
     },
     {
