@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiyat düzenleyici – Döner Köşesi</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#B00D26;--bg:light-dark(#FFF6EC,#140E0D);--card:light-dark(#fff,#221917);--ink:light-dark(#1A1412,#F7EDE8);--mut:light-dark(#5C4F49,#C2B2AB);--line:light-dark(#EADBCD,#3A2C28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--red);color:#fff;padding:20px}
+header h1{margin:0;font-size:26px}
+header p{margin:4px 0 0;color:#FFE3E7;font-size:15px}
+main{max-width:900px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.box h2{margin:0 0 10px;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .n{flex:1 1 220px;font-weight:700}
+.row .n small{display:block;font-weight:500;color:var(--mut)}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+input[type=number]{width:96px;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chk{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink);min-height:44px}
+.chk input{width:22px;height:22px}
+.bar{position:sticky;bottom:0;background:var(--bg);padding:14px 0;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line)}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;min-height:48px;padding:0 22px;background:var(--red);color:#fff;cursor:pointer}
+button.s{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+textarea{width:100%;min-height:220px;font:13px/1.4 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
+ol{margin:0;padding-left:20px}
+.ok{color:#1FA855;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>Fiyat düzenleyici</h1><p>Fiyatları değiştir, JSON'u kopyala, sunucudaki fiyatlar.json dosyasının yerine yapıştır. Site anında güncellenir.</p></header>
+<main>
+ <div class="box"><h2>Nasıl kullanılır</h2><ol><li>Aşağıdaki fiyatları değiştir. Boş bırakılan fiyat sitede gizlenir.</li><li>"Ürün sitede görünsün" kutusunu kaldırırsan ürün menüden kalkar.</li><li>"JSON'u kopyala"ya bas, hosting panelinde <b>fiyatlar.json</b> dosyasını aç, içini silip yapıştır ve kaydet.</li></ol></div>
+ <div id="list">Yükleniyor…</div>
+ <div class="box"><h2>Yeni fiyatlar.json</h2><textarea id="out" readonly aria-label="Oluşan JSON"></textarea></div>
+ <div class="bar"><button type="button" id="copy">JSON'u kopyala</button><button type="button" class="s" id="reload">Sıfırla</button><span id="st" role="status"></span></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D;
+const num=v=>v===''?null:Math.max(0,Number(v));
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function load(){fetch('fiyatlar.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;render();out()}).catch(()=>{$('#list').textContent='fiyatlar.json okunamadı.'})}
+const inp=(path,v,lab)=>`<label>${esc(lab)}<input type="number" min="0" step="1" inputmode="numeric" data-p="${path}" value="${v??''}"></label>`;
+function render(){
+ let h='';
+ D.kategoriler.forEach(c=>{
+  const it=D.urunler.map((p,i)=>[p,i]).filter(([p])=>p.kategori===c.id);if(!it.length)return;
+  h+=`<div class="box"><h2>${esc(c.ad)}</h2>`+it.map(([p,i])=>`<div class="row"><div class="n">${esc(p.ad)}<small>${esc(p.aciklama||'')}</small></div>${p.secenekler.map((o,j)=>inp(`u.${i}.${j}`,o.fiyat,o.ad)).join('')}<label class="chk"><input type="checkbox" data-a="${i}"${p.aktif!==false?' checked':''}>Ürün sitede görünsün</label></div>`).join('')+`</div>`;
+ });
+ h+=`<div class="box"><h2>Ekmek farkı ve ekstralar</h2>`+D.ekmekler.map((e,i)=>`<div class="row"><div class="n">${esc(e.ad)}</div>${inp('b.'+i,e.fiyat,'Fark (TL)')}</div>`).join('')+D.ekstralar.map((e,i)=>`<div class="row"><div class="n">${esc(e.ad)}</div>${inp('e.'+i,e.fiyat,'Fiyat (TL)')}</div>`).join('')+`</div>`;
+ $('#list').innerHTML=h;
+}
+$('#list').addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.p){const [k,a,b]=t.dataset.p.split('.');const v=num(t.value);if(k==='u')D.urunler[a].secenekler[b].fiyat=v;if(k==='b')D.ekmekler[a].fiyat=v??0;if(k==='e')D.ekstralar[a].fiyat=v}
+ if(t.dataset.a)D.urunler[t.dataset.a].aktif=t.checked;
+ out();
+});
+$('#list').addEventListener('change',e=>{if(e.target.dataset.a){D.urunler[e.target.dataset.a].aktif=e.target.checked;out()}});
+function out(){D.guncelleme=today();$('#out').value=JSON.stringify(D,null,1)}
+$('#copy').onclick=()=>{navigator.clipboard.writeText($('#out').value).then(()=>{$('#st').innerHTML='<span class="ok">Kopyalandı</span>'},()=>{$('#out').select();$('#st').textContent='Metni seçip elle kopyala.'})};
+$('#reload').onclick=load;
+load();
+}
+</script>
+</body>
+</html>
