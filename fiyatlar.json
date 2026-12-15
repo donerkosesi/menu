@@ -4,7 +4,8 @@
  "telefon": "0 531 217 26 07",
  "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA",
  "instagram": "donerkosesi",
- "not_fiyat": "Fiyatı null olan seçenekler sitede görünmez. Fiyat yazınca otomatik görünür. aktif:false olan ürün gizlenir.",
+ "duyuru": "",
+ "not_fiyat": "Fiyatı null olan seçenekler sitede görünmez. Fiyat yazınca otomatik görünür. aktif:false olan ürün gizlenir. saatler: Pazartesiden pazara 7 gün, her gün [\"11:00\",\"23:00\"] ya da kapalı gün için null; saatler null ise sitede saat gösterilmez. Kategoride gorsel:false ise o kategorinin kartlarında fotoğraf gösterilmez. duyuru dolu ise sitenin üstünde şerit olarak görünür. Bir üründe fotoYok:true ise o ürünün kartında fotoğraf gösterilmez. kvkk: KVKK sayfasındaki işletme bilgileri. unvan boşsa “Döner Köşesi” yazılır, adres boşsa ana adres kullanılır, saklama boşsa 30 gün yazılır; eposta, kep, vergi ve mersis boşsa o satırlar gizlenir. Bir üründe tukendi:true ise ürün menüde soluk görünür, “Tükendi” yazar ve sipariş alınmaz.",
  "ekmekler": [
   {
    "id": "lavas",
@@ -24,45 +25,56 @@
  ],
  "ekstralar": [
   {
-   "id": "lavas",
-   "ad": "Ekstra lavaş",
-   "fiyat": null
+   "id": "cheddar",
+   "ad": "Ekstra cheddar",
+   "fiyat": 30
   },
   {
    "id": "kasar",
    "ad": "Ekstra kaşar",
-   "fiyat": null
+   "fiyat": 30
   },
   {
-   "id": "cheddar",
-   "ad": "Ekstra cheddar",
-   "fiyat": null
+   "id": "lavas",
+   "ad": "Çift lavaş",
+   "fiyat": 20
+  },
+  {
+   "id": "acili",
+   "ad": "Acılı",
+   "fiyat": 0
   }
  ],
  "kategoriler": [
   {
    "id": "tavuk",
-   "ad": "Tavuk Döner"
+   "ad": "Tavuk Döner",
+   "gorsel": false
   },
   {
    "id": "et",
-   "ad": "Et Döner"
+   "ad": "Et Döner",
+   "gorsel": false
   },
   {
    "id": "ekmek",
-   "ad": "Ekmek Arası"
+   "ad": "Ekmek Arası",
+   "gorsel": false
   },
   {
    "id": "diger",
-   "ad": "Patso & Patates"
+   "ad": "Patso & Patates",
+   "gorsel": true
   },
   {
    "id": "icecek",
-   "ad": "İçecekler"
+   "ad": "İçecekler",
+   "gorsel": false
   },
   {
    "id": "tatli",
-   "ad": "Tatlı"
+   "ad": "Tatlı",
+   "gorsel": true
   }
  ],
  "urunler": [
@@ -70,7 +82,7 @@
    "id": "hatay",
    "kategori": "tavuk",
    "ad": "Hatay Usulü Tavuk Döner",
-   "aciklama": "Meşhur tarifimiz. Marul, patates, turşu, sarımsaklı mayonez ve domates sosuyla.",
+   "aciklama": "Marul, patates, turşu, sarımsaklı mayonez ve domates sosuyla.",
    "oneCikan": true,
    "aktif": true,
    "secenekler": [
@@ -403,7 +415,8 @@
     "lavas",
     "ucceyrek",
     "tam"
-   ]
+   ],
+   "fotoYok": true
   },
   {
    "id": "patates",
@@ -420,92 +433,174 @@
      "ad": "Baharatlı",
      "fiyat": 110
     }
-   ]
+   ],
+   "fotoYok": true
   },
   {
-   "id": "pepsi",
+   "id": "pepsi-kutu",
+   "ad": "Pepsi Kutu",
    "kategori": "icecek",
-   "ad": "Pepsi",
+   "aciklama": "",
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Kutu",
+     "ad": "Adet",
      "fiyat": 70
-    },
+    }
+   ]
+  },
+  {
+   "id": "pepsi-1l",
+   "ad": "Pepsi 1 L",
+   "kategori": "icecek",
+   "aciklama": "",
+   "aktif": true,
+   "secenekler": [
     {
-     "ad": "1 L",
+     "ad": "Adet",
      "fiyat": 100
-    },
+    }
+   ]
+  },
+  {
+   "id": "pepsi-25l",
+   "ad": "Pepsi 2,5 L",
+   "kategori": "icecek",
+   "aciklama": "",
+   "aktif": true,
+   "secenekler": [
     {
-     "ad": "2,5 L",
+     "ad": "Adet",
      "fiyat": 120
     }
    ]
   },
   {
-   "id": "pepsi-max",
+   "id": "pepsi-zero-kutu",
+   "ad": "Pepsi Zero Sugar Kutu",
    "kategori": "icecek",
-   "ad": "Pepsi Max",
+   "aciklama": "",
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Kutu",
+     "ad": "Adet",
      "fiyat": 70
-    },
-    {
-     "ad": "1 L",
-     "fiyat": null
     }
    ]
   },
   {
-   "id": "lipton",
+   "id": "pepsi-zero-1l",
+   "ad": "Pepsi Zero Sugar 1 L",
    "kategori": "icecek",
-   "ad": "Lipton Ice Tea",
+   "aciklama": "",
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Kutu",
+     "ad": "Adet",
+     "fiyat": 100
+    }
+   ]
+  },
+  {
+   "id": "lipton-mango",
+   "ad": "Lipton Ice Tea Mango",
+   "kategori": "icecek",
+   "aciklama": "330 ml kutu",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Adet",
+     "fiyat": 70
+    }
+   ]
+  },
+  {
+   "id": "lipton-seftali",
+   "ad": "Lipton Ice Tea Şeftali",
+   "kategori": "icecek",
+   "aciklama": "330 ml kutu",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Adet",
      "fiyat": 70
     }
    ]
   },
   {
    "id": "yedigun",
+   "ad": "Yedigün Portakal",
    "kategori": "icecek",
-   "ad": "Yedigün",
+   "aciklama": "330 ml kutu",
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Kutu",
+     "ad": "Adet",
      "fiyat": 70
     }
    ]
   },
   {
-   "id": "uludag",
-   "kategori": "icecek",
+   "id": "uludag-gazoz",
    "ad": "Uludağ Gazoz",
+   "kategori": "icecek",
+   "aciklama": "Cam şişe",
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Şişe",
-     "fiyat": null
+     "ad": "Adet",
+     "fiyat": 50
     }
    ]
   },
   {
-   "id": "ayran",
+   "id": "uludag-limonata",
+   "ad": "Uludağ Limonata",
    "kategori": "icecek",
-   "ad": "Ayran",
+   "aciklama": "",
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Küçük",
-     "fiyat": 25
-    },
+     "ad": "Adet",
+     "fiyat": 45
+    }
+   ]
+  },
+  {
+   "id": "uludag-maden-suyu",
+   "ad": "Uludağ Maden Suyu",
+   "kategori": "icecek",
+   "aciklama": "Cam şişe",
+   "aktif": true,
+   "secenekler": [
     {
-     "ad": "Büyük",
+     "ad": "Adet",
+     "fiyat": 40
+    }
+   ]
+  },
+  {
+   "id": "ayran-175",
+   "ad": "Sütaş Ayran 175 ml",
+   "kategori": "icecek",
+   "aciklama": "",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Adet",
+     "fiyat": 25
+    }
+   ]
+  },
+  {
+   "id": "ayran-275",
+   "ad": "Sütaş Ayran 275 ml",
+   "kategori": "icecek",
+   "aciklama": "",
+   "aktif": true,
+   "secenekler": [
+    {
+     "ad": "Adet",
      "fiyat": 40
     }
    ]
@@ -517,10 +612,15 @@
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Bardak",
+     "ad": "Acılı",
+     "fiyat": 45
+    },
+    {
+     "ad": "Acısız",
      "fiyat": 45
     }
-   ]
+   ],
+   "aciklama": "Acılı ya da acısız"
   },
   {
    "id": "limonata",
@@ -539,25 +639,14 @@
    ]
   },
   {
-   "id": "soda",
-   "kategori": "icecek",
-   "ad": "Soda",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Şişe",
-     "fiyat": 40
-    }
-   ]
-  },
-  {
-   "id": "su",
-   "kategori": "icecek",
+   "id": "su-sural",
    "ad": "Su",
+   "kategori": "icecek",
+   "aciklama": "",
    "aktif": true,
    "secenekler": [
     {
-     "ad": "Şişe",
+     "ad": "Adet",
      "fiyat": 20
     }
    ]
@@ -594,15 +683,27 @@
    "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA",
    "apple": "https://maps.apple/p/CcU68qf-jbMidF",
    "harita": "Kuzeyyaka Mahallesi Göksu Caddesi No:73/A Kepez Antalya",
-   "tel": "0 531 217 26 07"
+   "tel": "0 531 217 26 07",
+   "saatler": null
   },
   {
    "ad": "Dokuma Şubesi",
    "adres": "",
    "apple": "https://maps.apple/p/6yvw-GYemh874~",
    "harita": "Döner Köşesi Dokuma Antalya",
-   "tel": "0 531 468 51 96"
+   "tel": "0 531 468 51 96",
+   "saatler": null
   }
  ],
- "paketUcreti": 0
+ "paketUcreti": 0,
+ "kvkk": {
+  "unvan": "",
+  "adres": "",
+  "eposta": "",
+  "kep": "",
+  "vergi": "",
+  "mersis": "",
+  "saklama": "siparişin teslim edilmesinden sonra 30 gün",
+  "tarih": "2026-12-15"
+ }
 }

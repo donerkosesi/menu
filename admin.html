@@ -3,796 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menü yönetimi – Döner Köşesi</title>
-<meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--red:#B00D26;--bg:light-dark(#FFF6EC,#140E0D);--card:light-dark(#fff,#221917);--ink:light-dark(#1A1412,#F7EDE8);--mut:light-dark(#5C4F49,#C2B2AB);--line:light-dark(#EADBCD,#3A2C28)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-header{background:var(--red);color:#fff;padding:20px}
-header h1{margin:0;font-size:26px}
-header p{margin:4px 0 0;color:#FFE3E7;font-size:15px}
-main{max-width:900px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px}
-.box{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px}
-.box h2{margin:0 0 10px;font-size:19px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:10px 0;border-top:1px solid var(--line)}
-.row:first-of-type{border-top:0}
-.row .n{flex:1 1 220px;font-weight:700}
-.row .n small{display:block;font-weight:500;color:var(--mut)}
-label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
-input[type=number]{width:96px;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.chk{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink);min-height:44px}
-.chk input{width:22px;height:22px}
-.bar{position:sticky;bottom:0;background:var(--bg);padding:14px 0;display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line)}
-button{font:inherit;font-weight:700;border:0;border-radius:999px;min-height:48px;padding:0 22px;background:var(--red);color:#fff;cursor:pointer}
-button.s{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-textarea{width:100%;min-height:220px;font:13px/1.4 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
-ol{margin:0;padding-left:20px}
-.ok{color:#1FA855;font-weight:700}
-</style>
+<title>Menü yönetimi · Döner Köşesi</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#A30C24">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
-<style>
-header{background:linear-gradient(110deg,#42050e,#ae1524);padding:28px max(20px,calc(50% - 430px))}
-header small{font-weight:800;letter-spacing:2px;color:#ffcc51}
-header h1{font-size:32px;margin-top:6px}
-.tools,.entry,.variant{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.tools input,.entry div,.variant label:first-child{flex:1}
-input:not([type=checkbox]),select{padding:11px;border:1px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:var(--bg);max-width:100%}
-.entry{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
-.entry img,#pic{width:76px;height:76px;border-radius:14px;object-fit:cover}
-.entry small{display:block;color:var(--mut);font-size:13px}
-dialog{border:0;border-radius:24px;color:var(--ink);background:var(--card);width:min(510px,96%);max-height:92dvh;padding:20px}
-dialog::backdrop{background:#21070ba6}
-form{display:grid;gap:13px}
-form h2{margin:0}
-form label{font-size:15px;color:var(--ink)}
-.bar{align-items:center}
-form .bar{background:var(--card);bottom:-20px}
-button{padding:0 16px;font-size:14px;min-height:44px}
-#st{font-size:13px;flex-basis:100%}
-@media(max-width:540px){main{padding:10px}.tools input{flex-basis:100%}.entry img{width:58px;height:58px}.bar{gap:6px}button{padding:0 11px}.entry b{font-size:14px}}
-</style>
-<header><small>DÖNER KÖŞESİ</small><h1>Menü yönetimi</h1><p id="counts"></p></header>
-<main>
-<div class="box">Düzenlemeler bu tarayıcıda taslak olarak saklanır. Yayına almak için menüyü indir ve sunucudaki <b>fiyatlar.json</b> dosyasını indirilen dosyayla değiştir. Yüklediğin fotoğraflar dosyaya dahildir.</div>
-<div class="tools"><input id="search" type="search" placeholder="Ürün ara" aria-label="Ürün ara"><select id="filter" aria-label="Kategori"></select><button id="new" disabled>+ Yeni ürün</button></div>
-<div id="list">Yükleniyor…</div>
-<details class="box"><summary>Menü verileri ve yedekleme</summary><textarea id="out" readonly aria-label="JSON"></textarea><button id="copy">JSON'u kopyala</button> <button class="s" id="reload">Taslağı sıfırla</button></details>
-<div class="bar"><button id="download" disabled>Menüyü indir</button><button class="s" id="preview" disabled>Önizle ↗</button><span id="st" role="status"></span></div>
+<header class="ah">
+ <div class="wrap">
+  <div class="top">
+   <div><small>Döner Köşesi</small><h1>Menü yönetimi</h1><p id="counts">Yükleniyor…</p></div>
+   <a class="btn lt" href="index.html" target="_blank" rel="noopener">Siteyi aç ↗</a>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Bölümler">
+   <button role="tab" id="tb-urun" aria-controls="t-urun" aria-selected="true">Ürünler</button>
+   <button role="tab" id="tb-fiyat" aria-controls="t-fiyat" aria-selected="false">Fiyatlar</button>
+   <button role="tab" id="tb-isletme" aria-controls="t-isletme" aria-selected="false">İşletme bilgileri</button>
+   <button role="tab" id="tb-yayin" aria-controls="t-yayin" aria-selected="false">Yayınla</button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <p class="info">Ürünü açıp kapatabilir, tükendi diye işaretleyebilir, fiyatları değiştirebilir ve yeni ürün ekleyebilirsin. Değişiklikler önce bu tarayıcıda taslak olarak saklanır. Sitede görünmesi için <b>Yayınla</b> bölümünden <b>fiyatlar.json</b> dosyasını indirip sunucudaki dosyanın yerine koy.</p>
+
+ <section id="t-urun" role="tabpanel" aria-labelledby="tb-urun">
+  <div class="tools"><input id="search" type="search" placeholder="Ürün ara" aria-label="Ürün ara"><select id="filter" aria-label="Kategori"></select><button class="btn" id="new" type="button">+ Yeni ürün</button></div>
+  <div id="list" style="display:grid;gap:16px;margin-top:16px"></div>
+  <div class="box" style="margin-top:16px">
+   <h2>Kategoriler</h2><p class="h">Adını değiştir, sırasını oklarla ayarla. Boş kategoriler sitede görünmez.</p>
+   <div id="catList"></div>
+   <div class="tools" style="margin-top:10px"><input id="catNew" placeholder="Yeni kategori adı" aria-label="Yeni kategori adı" maxlength="40"><button class="btn s" type="button" id="catAdd">Kategori ekle</button></div>
+  </div>
+ </section>
+
+ <section id="t-fiyat" role="tabpanel" aria-labelledby="tb-fiyat" hidden>
+  <p class="info" style="border-left-color:var(--ok)">Fiyatı buradan hızlıca güncelle. Boş bırakılan seçenek sitede görünmez.</p>
+  <div id="prices" style="display:grid;gap:16px;margin-top:16px"></div>
+ </section>
+
+ <section id="t-isletme" role="tabpanel" aria-labelledby="tb-isletme" hidden>
+  <div class="box">
+   <h2>Genel</h2>
+   <div class="g2" style="margin-top:10px">
+    <label>WhatsApp sipariş numarası<input id="g-wa" inputmode="numeric" placeholder="905xxxxxxxxx" maxlength="12"><small>90 ile başlayan, boşluksuz 12 hane. Siparişler bu numaraya gelir.</small><span class="err" id="g-wa-e" hidden>90 ile başlayan 12 haneli numara yaz.</span></label>
+    <label>Instagram kullanıcı adı<input id="g-ig" placeholder="donerkosesi" maxlength="40"><small>@ işaretsiz. Boş bırakırsan sitede görünmez.</small></label>
+    <label>Paket ücreti (TL)<input id="g-fee" type="number" min="0" step="1" inputmode="numeric"><small>0 yazarsan sitede “paket ücreti yok” yazar.</small></label>
+    <label>Duyuru şeridi<input id="g-duyuru" maxlength="120" placeholder="Örn. Bugün 22:00’ye kadar açığız"><small>Doluysa sitenin en üstünde sarı şeritte görünür.</small></label>
+   </div>
+  </div>
+  <div class="box">
+   <h2>KVKK bilgileri</h2><p class="h">KVKK aydınlatma metninde görünür. Boş alanlar sayfada görünmez; unvan boşsa “Döner Köşesi”, adres boşsa sitedeki ana adres yazılır. Unvanı vergi levhandan aynen yaz.</p>
+   <div class="g2" style="margin-top:10px">
+    <label style="grid-column:1/-1">Ticari unvan<input data-kv="unvan" maxlength="160" placeholder="Boşsa “Döner Köşesi” yazılır"><small>Şahıs işletmesiyse vergi levhasındaki ad soyad ve işletme adı.</small></label>
+    <label style="grid-column:1/-1">Yazışma adresi<input data-kv="adres" maxlength="200" placeholder="Boş bırakırsan sitedeki ana adres kullanılır"></label>
+    <label>KVKK başvuruları için e-posta (varsa)<input data-kv="eposta" type="email" maxlength="120" placeholder="ornek@alanadi.com"></label>
+    <label>Sipariş mesajları ne kadar saklanır<input data-kv="saklama" maxlength="120" placeholder="Örn. siparişin teslim edilmesinden sonra 30 gün"></label>
+    <label>KEP adresi (varsa)<input data-kv="kep" maxlength="120"><small>Boşsa sayfada gösterilmez.</small></label>
+    <label>Vergi dairesi ve no (isteğe bağlı)<input data-kv="vergi" maxlength="80"><small>Boşsa sayfada gösterilmez.</small></label>
+    <label>MERSİS no (varsa)<input data-kv="mersis" maxlength="20" inputmode="numeric"><small>Boşsa sayfada gösterilmez.</small></label>
+    <label>Metnin son güncelleme tarihi<input data-kv="tarih" type="date"></label>
+   </div>
+  </div>
+  <div class="box">
+   <h2>Şubeler</h2><p class="h">Adres, telefon, harita ve çalışma saatleri. Saatleri girersen sitede “Şu an açık / kapalı” bilgisi görünür.</p>
+   <div id="subes"></div>
+  </div>
+ </section>
+
+ <section id="t-yayin" role="tabpanel" aria-labelledby="tb-yayin" hidden>
+  <div class="box">
+   <h2>Siteye nasıl yüklenir?</h2>
+   <ol class="steps">
+    <li><b>Menüyü indir</b> düğmesine bas; <b>fiyatlar.json</b> dosyası iner.</li>
+    <li>Hosting panelinde (cPanel, FTP vb.) sitenin klasörünü aç.</li>
+    <li>Eski <b>fiyatlar.json</b> dosyasını indirdiğin dosyayla değiştir. Müşteriler yeni menüyü sayfayı açınca ya da yenileyince görür.</li>
+   </ol>
+   <div class="tools" style="margin-top:14px"><button class="btn" type="button" id="download">Menüyü indir</button><a class="btn s" id="preview" href="index.html?taslak=1" target="_blank" rel="noopener">Taslağı önizle ↗</a></div>
+  </div>
+  <div class="box">
+   <h2>Yedek ve geri yükleme</h2>
+   <p class="h">Elindeki bir fiyatlar.json dosyasını açarak taslağı ona çevirebilir ya da taslağı silip sunucudaki menüye dönebilirsin.</p>
+   <div class="tools"><label class="btn s" style="flex-direction:row">Dosyadan yükle<input type="file" id="import" accept="application/json,.json" hidden></label><button class="btn s" type="button" id="copy">JSON'u kopyala</button><button class="btn d" type="button" id="reset">Taslağı sil</button></div>
+   <details style="margin-top:12px"><summary>Menü verisini göster</summary><textarea id="out" readonly aria-label="Menü verisi (JSON)" style="margin-top:8px"></textarea></details>
+  </div>
+ </section>
 </main>
-<dialog id="editor"><form id="form">
-<h2 id="title"></h2>
-<div class="tools"><img id="pic" alt="Ürün"><label style="flex:1">Fotoğraf yükle<input type="file" id="image" accept="image/jpeg,image/png,image/webp"></label></div>
-<button type="button" class="s" id="resetImage">Varsayılan görsele dön</button>
-<label>Ürün adı<input id="name" maxlength="80" required pattern=".*\S.*"></label>
-<label>Kategori<select id="category"></select></label>
-<label>Açıklama<input id="description" maxlength="300"></label>
-<label>İçindekiler (virgülle ayır)<input id="ingredients"></label>
-<div id="options"></div>
-<small>Fiyatı boş bırakılan seçenek gizlenir.</small>
-<button type="button" class="s" id="option">+ Porsiyon veya boy ekle</button>
-<label class="chk"><input type="checkbox" id="active">Menüde göster</label>
-<div class="bar"><button id="save">Ürünü kaydet</button><button type="button" class="s" id="cancel">Vazgeç</button></div>
+
+<div class="sbar"><div class="wrap"><span id="st" role="status" aria-live="polite">Henüz değişiklik yok.</span><button class="btn" type="button" id="download2">Menüyü indir</button></div></div>
+
+<dialog id="editor" aria-labelledby="title"><form class="dlg" id="form" novalidate>
+ <h2 id="title">Ürün</h2>
+ <div class="photo"><img id="pic" alt="Ürün fotoğrafı"><div><label class="btn s" style="flex-direction:row">Fotoğraf seç<input type="file" id="image" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn s" id="resetImage">Varsayılan görsel</button></div></div>
+ <label>Ürün adı<input id="name" maxlength="80" required></label>
+ <label>Kategori<select id="category"></select></label>
+ <label>Açıklama<input id="description" maxlength="300"></label>
+ <label>İçindekiler<input id="ingredients" placeholder="Marul, Patates, Turşu"><small>Virgülle ayır. Müşteri istemediğini çıkarabilir.</small></label>
+ <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:700;margin-bottom:6px">Porsiyon / boy ve fiyat</legend><div id="options" style="display:grid;gap:8px"></div><small class="h">Fiyatı boş bırakılan seçenek sitede görünmez.</small><button type="button" class="btn s" id="option">+ Seçenek ekle</button></fieldset>
+ <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;margin-bottom:6px">Lavaş / ekmek seçenekleri</legend><div class="chks" id="breads"></div><small class="h">Birden fazla seçersen müşteri seçebilir; fiyat farkı Fiyatlar bölümünden ayarlanır.</small></fieldset>
+ <div class="chks"><label class="ck"><input type="checkbox" id="extra">Ekstra eklenebilir</label><label class="ck"><input type="checkbox" id="star">Öne çıkar (★ Öne çıkan)</label><label class="ck"><input type="checkbox" id="nopic">Fotoğrafsız göster</label><label class="ck"><input type="checkbox" id="active">Menüde göster</label><label class="ck"><input type="checkbox" id="soldout">Tükendi (menüde görünür, sipariş alınmaz)</label></div>
+ <p class="err" id="ferr" hidden></p>
+ <div class="bar"><button class="btn" id="save">Kaydet</button><button type="button" class="btn s" id="cancel">Vazgeç</button><button type="button" class="btn d" id="del" style="margin-left:auto">Ürünü sil</button></div>
 </form></dialog>
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D;
-const num=v=>v===''?null:Math.max(0,Number(v));
-function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function load(){(location.protocol==='file:'?Promise.resolve({ok:true,json:()=>({
- "guncelleme": "2026-12-14",
- "whatsapp": "905312172607",
- "telefon": "0 531 217 26 07",
- "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA",
- "instagram": "donerkosesi",
- "not_fiyat": "Fiyatı null olan seçenekler sitede görünmez. Fiyat yazınca otomatik görünür. aktif:false olan ürün gizlenir.",
- "ekmekler": [
-  {
-   "id": "lavas",
-   "ad": "Lavaş",
-   "fiyat": 0
-  },
-  {
-   "id": "ucceyrek",
-   "ad": "Üç çeyrek ekmek",
-   "fiyat": 15
-  },
-  {
-   "id": "tam",
-   "ad": "Tam ekmek",
-   "fiyat": 20
-  }
- ],
- "ekstralar": [
-  {
-   "id": "lavas",
-   "ad": "Ekstra lavaş",
-   "fiyat": null
-  },
-  {
-   "id": "kasar",
-   "ad": "Ekstra kaşar",
-   "fiyat": null
-  },
-  {
-   "id": "cheddar",
-   "ad": "Ekstra cheddar",
-   "fiyat": null
-  }
- ],
- "kategoriler": [
-  {
-   "id": "tavuk",
-   "ad": "Tavuk Döner"
-  },
-  {
-   "id": "et",
-   "ad": "Et Döner"
-  },
-  {
-   "id": "ekmek",
-   "ad": "Ekmek Arası"
-  },
-  {
-   "id": "diger",
-   "ad": "Patso & Patates"
-  },
-  {
-   "id": "icecek",
-   "ad": "İçecekler"
-  },
-  {
-   "id": "tatli",
-   "ad": "Tatlı"
-  }
- ],
- "urunler": [
-  {
-   "id": "hatay",
-   "kategori": "tavuk",
-   "ad": "Hatay Usulü Tavuk Döner",
-   "aciklama": "Meşhur tarifimiz. Marul, patates, turşu, sarımsaklı mayonez ve domates sosuyla.",
-   "oneCikan": true,
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "70 gr",
-     "fiyat": 160
-    },
-    {
-     "ad": "100 gr",
-     "fiyat": 180
-    },
-    {
-     "ad": "150 gr",
-     "fiyat": 220
-    },
-    {
-     "ad": "200 gr",
-     "fiyat": null
-    }
-   ],
-   "icindekiler": [
-    "Marul",
-    "Patates",
-    "Turşu",
-    "Sarımsaklı mayonez",
-    "Domates sos"
-   ],
-   "ekmek": [
-    "lavas",
-    "ucceyrek",
-    "tam"
-   ],
-   "ekstra": true
-  },
-  {
-   "id": "zurna",
-   "kategori": "tavuk",
-   "ad": "Zurna Dürüm",
-   "aciklama": "Uzun lavaşta bol döner. Marul, patates, turşu, sarımsaklı mayonez, domates sos.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "150 gr",
-     "fiyat": 320
-    },
-    {
-     "ad": "200 gr",
-     "fiyat": 370
-    }
-   ],
-   "icindekiler": [
-    "Marul",
-    "Patates",
-    "Turşu",
-    "Sarımsaklı mayonez",
-    "Domates sos"
-   ],
-   "ekstra": true
-  },
-  {
-   "id": "ranch",
-   "kategori": "tavuk",
-   "ad": "Ranch Soslu Tavuk Döner",
-   "aciklama": "Marul, patates ve ranch sos ile.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "70 gr",
-     "fiyat": 180
-    },
-    {
-     "ad": "100 gr",
-     "fiyat": 200
-    },
-    {
-     "ad": "150 gr",
-     "fiyat": 240
-    },
-    {
-     "ad": "200 gr",
-     "fiyat": null
-    }
-   ],
-   "icindekiler": [
-    "Marul",
-    "Patates",
-    "Ranch sos"
-   ],
-   "ekmek": [
-    "lavas",
-    "ucceyrek",
-    "tam"
-   ],
-   "ekstra": true
-  },
-  {
-   "id": "burger",
-   "kategori": "tavuk",
-   "ad": "Burger Soslu Tavuk Döner",
-   "aciklama": "Marul, patates ve burger sos ile.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "70 gr",
-     "fiyat": 180
-    },
-    {
-     "ad": "100 gr",
-     "fiyat": 200
-    },
-    {
-     "ad": "150 gr",
-     "fiyat": 240
-    },
-    {
-     "ad": "200 gr",
-     "fiyat": null
-    }
-   ],
-   "icindekiler": [
-    "Marul",
-    "Patates",
-    "Burger sos"
-   ],
-   "ekmek": [
-    "lavas",
-    "ucceyrek",
-    "tam"
-   ],
-   "ekstra": true
-  },
-  {
-   "id": "barbeku",
-   "kategori": "tavuk",
-   "ad": "Barbekü Soslu Tavuk Döner",
-   "aciklama": "Marul, patates ve barbekü sos ile.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "70 gr",
-     "fiyat": 180
-    },
-    {
-     "ad": "100 gr",
-     "fiyat": 200
-    },
-    {
-     "ad": "150 gr",
-     "fiyat": 240
-    },
-    {
-     "ad": "200 gr",
-     "fiyat": null
-    }
-   ],
-   "icindekiler": [
-    "Marul",
-    "Patates",
-    "Barbekü sos"
-   ],
-   "ekmek": [
-    "lavas",
-    "ucceyrek",
-    "tam"
-   ],
-   "ekstra": true
-  },
-  {
-   "id": "pilav-tavuk",
-   "kategori": "tavuk",
-   "ad": "Pilav Üstü Tavuk Döner",
-   "aciklama": "Pilav üstünde tavuk döner; marul, patates, turşu ile.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "70 gr",
-     "fiyat": null
-    },
-    {
-     "ad": "100 gr",
-     "fiyat": 260
-    },
-    {
-     "ad": "150 gr",
-     "fiyat": 310
-    },
-    {
-     "ad": "200 gr",
-     "fiyat": 375
-    }
-   ],
-   "icindekiler": [
-    "Marul",
-    "Patates",
-    "Turşu"
-   ],
-   "ekstra": true
-  },
-  {
-   "id": "et-doner",
-   "kategori": "et",
-   "ad": "Et Döner",
-   "aciklama": "Domates, marul ve soğan ile. Lavaşta ya da ekmek arası.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "100 gr",
-     "fiyat": 325
-    },
-    {
-     "ad": "150 gr",
-     "fiyat": 375
-    },
-    {
-     "ad": "200 gr",
-     "fiyat": 600
-    }
-   ],
-   "icindekiler": [
-    "Domates",
-    "Marul",
-    "Soğan"
-   ],
-   "ekmek": [
-    "lavas",
-    "ucceyrek",
-    "tam"
-   ],
-   "ekstra": true
-  },
-  {
-   "id": "iskender",
-   "kategori": "et",
-   "ad": "Et İskender",
-   "aciklama": "",
-   "aktif": false,
-   "secenekler": [
-    {
-     "ad": "100 gr",
-     "fiyat": 500
-    },
-    {
-     "ad": "150 gr",
-     "fiyat": 650
-    }
-   ],
-   "icindekiler": []
-  },
-  {
-   "id": "pilav-et",
-   "kategori": "et",
-   "ad": "Pilav Üstü Et Döner",
-   "aciklama": "Pilav üstünde et döner; domates, soğan ile.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "100 gr",
-     "fiyat": 425
-    },
-    {
-     "ad": "150 gr",
-     "fiyat": 500
-    },
-    {
-     "ad": "200 gr",
-     "fiyat": 680
-    }
-   ],
-   "icindekiler": [
-    "Domates",
-    "Soğan"
-   ],
-   "ekstra": true
-  },
-  {
-   "id": "klasik",
-   "kategori": "ekmek",
-   "ad": "Klasik Döner",
-   "aciklama": "Ekmek arası klasik: ketçap, mayonez, domates, marul, soğan.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "70 gr",
-     "fiyat": 160
-    },
-    {
-     "ad": "100 gr",
-     "fiyat": 180
-    },
-    {
-     "ad": "150 gr",
-     "fiyat": 220
-    },
-    {
-     "ad": "200 gr",
-     "fiyat": null
-    }
-   ],
-   "icindekiler": [
-    "Ketçap",
-    "Mayonez",
-    "Domates",
-    "Marul",
-    "Soğan"
-   ],
-   "ekmek": [
-    "ucceyrek",
-    "tam"
-   ],
-   "ekstra": true
-  },
-  {
-   "id": "patso",
-   "kategori": "diger",
-   "ad": "Patso Dürüm",
-   "aciklama": "Patates, turşu ve ketçap ile.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Porsiyon",
-     "fiyat": 130
-    }
-   ],
-   "icindekiler": [
-    "Patates",
-    "Turşu",
-    "Ketçap"
-   ],
-   "ekmek": [
-    "lavas",
-    "ucceyrek",
-    "tam"
-   ]
-  },
-  {
-   "id": "patates",
-   "kategori": "diger",
-   "ad": "Patates Kızartması",
-   "aciklama": "Porsiyon ya da baharatlı.",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Porsiyon",
-     "fiyat": 100
-    },
-    {
-     "ad": "Baharatlı",
-     "fiyat": 110
-    }
-   ]
-  },
-  {
-   "id": "pepsi",
-   "kategori": "icecek",
-   "ad": "Pepsi",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Kutu",
-     "fiyat": 70
-    },
-    {
-     "ad": "1 L",
-     "fiyat": 100
-    },
-    {
-     "ad": "2,5 L",
-     "fiyat": 120
-    }
-   ]
-  },
-  {
-   "id": "pepsi-max",
-   "kategori": "icecek",
-   "ad": "Pepsi Max",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Kutu",
-     "fiyat": 70
-    },
-    {
-     "ad": "1 L",
-     "fiyat": null
-    }
-   ]
-  },
-  {
-   "id": "lipton",
-   "kategori": "icecek",
-   "ad": "Lipton Ice Tea",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Kutu",
-     "fiyat": 70
-    }
-   ]
-  },
-  {
-   "id": "yedigun",
-   "kategori": "icecek",
-   "ad": "Yedigün",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Kutu",
-     "fiyat": 70
-    }
-   ]
-  },
-  {
-   "id": "uludag",
-   "kategori": "icecek",
-   "ad": "Uludağ Gazoz",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Şişe",
-     "fiyat": null
-    }
-   ]
-  },
-  {
-   "id": "ayran",
-   "kategori": "icecek",
-   "ad": "Ayran",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Küçük",
-     "fiyat": 25
-    },
-    {
-     "ad": "Büyük",
-     "fiyat": 40
-    }
-   ]
-  },
-  {
-   "id": "salgam",
-   "kategori": "icecek",
-   "ad": "Şalgam",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Bardak",
-     "fiyat": 45
-    }
-   ]
-  },
-  {
-   "id": "limonata",
-   "kategori": "icecek",
-   "ad": "Limonata",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Bardak",
-     "fiyat": 50
-    },
-    {
-     "ad": "1 L",
-     "fiyat": 90
-    }
-   ]
-  },
-  {
-   "id": "soda",
-   "kategori": "icecek",
-   "ad": "Soda",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Şişe",
-     "fiyat": 40
-    }
-   ]
-  },
-  {
-   "id": "su",
-   "kategori": "icecek",
-   "ad": "Su",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Şişe",
-     "fiyat": 20
-    }
-   ]
-  },
-  {
-   "id": "tatlim",
-   "kategori": "tatli",
-   "ad": "Sütaş Tatlım",
-   "aciklama": "",
-   "aktif": true,
-   "secenekler": [
-    {
-     "ad": "Adet",
-     "fiyat": 40
-    }
-   ]
-  },
-  {
-   "id": "sutlac",
-   "kategori": "tatli",
-   "ad": "Fırın Sütlaç",
-   "aktif": false,
-   "secenekler": [
-    {
-     "ad": "Adet",
-     "fiyat": null
-    }
-   ]
-  }
- ],
- "subeler": [
-  {
-   "ad": "Kuzeyyaka Şubesi",
-   "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA",
-   "apple": "https://maps.apple/p/CcU68qf-jbMidF",
-   "harita": "Kuzeyyaka Mahallesi Göksu Caddesi No:73/A Kepez Antalya",
-   "tel": "0 531 217 26 07"
-  },
-  {
-   "ad": "Dokuma Şubesi",
-   "adres": "",
-   "apple": "https://maps.apple/p/6yvw-GYemh874~",
-   "harita": "Döner Köşesi Dokuma Antalya",
-   "tel": "0 531 468 51 96"
-  }
- ],
- "paketUcreti": 0
-})}):fetch('fiyatlar.json?'+Date.now(),{cache:'no-store'})).then(r=>r.json()).then(d=>{D=d;try{const draft=localStorage.getItem(key);if(draft){D=JSON.parse(draft);$('#st').textContent='Yerel taslak açıldı.';$('#preview').disabled=false}}catch{}init()}).catch(()=>{$('#list').textContent='fiyatlar.json okunamadı.'})}
-const inp=(path,v,lab)=>`<label>${esc(lab)}<input type="number" min="0" step="1" inputmode="numeric" data-p="${path}" value="${v??''}"></label>`;
-const key='dk-menu-v2';
-let index,photo,version=0;
-const src=p=>p.gorsel||(p.id.startsWith('yeni-')?'hero.jpg':'urunler/'+p.id+'.webp');
-function init(){
- const cats=D.kategoriler.map(c=>`<option value="${esc(c.id)}">${esc(c.ad)}</option>`).join('');
- $('#filter').innerHTML='<option value="">Tüm kategoriler</option>'+cats;
- $('#category').innerHTML=cats;
- $('#new').disabled=$('#download').disabled=false;
- $('#preview').hidden=location.protocol==='file:';
- render();$('#out').value=JSON.stringify(D,null,1);
-}
-function render(){
- const q=$('#search').value.trim().toLocaleLowerCase('tr');
- $('#counts').textContent=D.urunler.length+' ürün · '+D.urunler.filter(p=>p.aktif!==false).length+' yayına açık';
- let h='';
- D.kategoriler.forEach(c=>{
- if($('#filter').value && $('#filter').value!==c.id)return;
- const rows=D.urunler.map((p,i)=>{
- if(p.kategori!==c.id||!p.ad.toLocaleLowerCase('tr').includes(q))return '';
- const prices=p.secenekler.map(o=>o.fiyat).filter(Number.isFinite);
- return `<div class="entry"><img src="${esc(src(p))}" alt=""><div><b>${esc(p.ad)}</b><small>${p.aktif===false?'Gizli':prices.length?Math.min(...prices)+' TL · '+prices.length+' seçenek':'Fiyat bekliyor'}</small></div><button class="s" data-edit="${i}">Düzenle</button></div>`
- }).join('');
- if(rows)h+='<section class="box"><h2>'+esc(c.ad)+'</h2>'+rows+'</section>';
- });
- h=h||'<p>Ürün bulunamadı.</p>';
- h+=`<div class="box"><h2>Ekmek farkı ve ekstralar</h2>`+D.ekmekler.map((e,i)=>`<div class="row"><div class="n">${esc(e.ad)}</div>${inp('b.'+i,e.fiyat,'Fark (TL)')}</div>`).join('')+D.ekstralar.map((e,i)=>`<div class="row"><div class="n">${esc(e.ad)}</div>${inp('e.'+i,e.fiyat,'Fiyat (TL)')}</div>`).join('')+`</div>`;
- $('#list').innerHTML=h;
-}
-$('#list').addEventListener('input',e=>{
- const t=e.target;
- if(t.dataset.p){const [k,a,b]=t.dataset.p.split('.');const v=num(t.value);if(k==='u')D.urunler[a].secenekler[b].fiyat=v;if(k==='b')D.ekmekler[a].fiyat=v??0;if(k==='e')D.ekstralar[a].fiyat=v}
- if(t.dataset.a)D.urunler[t.dataset.a].aktif=t.checked;
- out();
-});
-$('#list').addEventListener('change',e=>{if(e.target.dataset.a){D.urunler[e.target.dataset.a].aktif=e.target.checked;out()}});
-function out(){
- D.guncelleme=today();
- $('#out').value=JSON.stringify(D,null,1);
- try{localStorage.setItem(key,JSON.stringify(D));$('#st').textContent='Taslak bu cihazda kaydedildi.';$('#preview').disabled=false}
- catch{$('#st').textContent='Yerel kayıt yapılamadı. Sayfayı kapatmadan menüyü indir.';$('#preview').disabled=true}
-}
-$('#preview').onclick=()=>window.open('index.html?taslak=1','_blank','noopener');
-$('#download').onclick=()=>{
- const link=document.createElement('a');
- link.href=URL.createObjectURL(new Blob([$('#out').value],{type:'application/json'}));
- link.download='fiyatlar.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
-};
-$('#search').oninput=$('#filter').onchange=render;
-$('#list').onclick=e=>{if(e.target.hasAttribute('data-edit'))edit(+e.target.dataset.edit)};
-$('#new').onclick=()=>edit(-1);
-function variant(o={ad:'',fiyat:null}){
- $('#options').insertAdjacentHTML('beforeend',`<div class="variant"><label>Boy / porsiyon<input required maxlength="24" value="${esc(o.ad)}"></label><label>Fiyat (TL)<input type="number" min="0" step=".01" value="${o.fiyat??''}"></label><button class="s" type="button" aria-label="Seçeneği kaldır">×</button></div>`)
-}
-$('#options').onclick=e=>{if(e.target.tagName==='BUTTON'&&$('#options').childElementCount>1)e.target.parentNode.remove()};
-$('#option').onclick=()=>variant();
-function edit(i){
- index=i;version++;
- const p=D.urunler[i]||{id:'yeni-',kategori:$('#filter').value||D.kategoriler[0].id,secenekler:[{ad:'Porsiyon'}]};
- $('#title').textContent=i<0?'Yeni ürün':'Ürünü düzenle';
- $('#name').value=p.ad||'';$('#description').value=p.aciklama||'';$('#category').value=p.kategori;
- $('#ingredients').value=(p.icindekiler||[]).join(', ');
- $('#active').checked=p.aktif!==false;
- $('#options').replaceChildren();p.secenekler.forEach(variant);
- photo=p.gorsel;$('#pic').src=src(p);$('#image').value='';$('#save').disabled=false;
- $('#editor').showModal();$('#editor').scrollTop=0;
-}
-$('#cancel').onclick=()=>$('#editor').close();
-$('#resetImage').onclick=()=>{
- version++;photo=undefined;$('#image').value='';$('#save').disabled=false;
- $('#pic').src=src({id:D.urunler[index]?.id||'yeni-'})
-};
-$('#image').onchange=async e=>{
- const file=e.target.files[0];if(!file)return;
- const token=++version;$('#save').disabled=true;
- try{
- if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>16000000)throw Error();
- const img=await createImageBitmap(file);
- if(token!==version){img.close();return}
- const canvas=document.createElement('canvas'),size=Math.min(img.width,img.height);
- canvas.width=canvas.height=Math.min(size,640);
- canvas.getContext('2d').drawImage(img,(img.width-size)/2,(img.height-size)/2,size,size,0,0,canvas.width,canvas.height);
- img.close();photo=canvas.toDataURL('image/webp',.83);$('#pic').src=photo
- }catch{if(token===version)alert('Fotoğraf okunamadı. 16 MB altında JPG, PNG veya WebP seçin.')}
- finally{if(token===version)$('#save').disabled=false}
-};
-$('#form').onsubmit=e=>{
- e.preventDefault();
- const secenekler=Array.from(document.querySelectorAll('.variant'),row=>{
- const [n,v]=row.querySelectorAll('input');return {ad:n.value.trim(),fiyat:num(v.value)}
- });
- if(secenekler.some(o=>!o.ad)||new Set(secenekler.map(o=>o.ad)).size!==secenekler.length)return alert('Her seçenek için farklı bir ad yazın.');
- const p=D.urunler[index]||{id:'yeni-'+Date.now()};
- Object.assign(p,{ad:$('#name').value.trim(),kategori:$('#category').value,aciklama:$('#description').value.trim(),aktif:$('#active').checked,gorsel:photo,icindekiler:$('#ingredients').value.split(',').map(x=>x.trim()).filter(Boolean),secenekler});
- if(index<0)D.urunler.push(p);
- $('#filter').value=$('#search').value='';$('#editor').close();render();out();
-};
-$('#copy').onclick=()=>{navigator.clipboard.writeText($('#out').value).then(()=>{$('#st').innerHTML='<span class="ok">Kopyalandı</span>'},()=>{$('#out').select();$('#st').textContent='Metni seçip elle kopyala.'})};
-$('#reload').onclick=()=>{if(confirm('Yerel değişiklikler silinsin mi?')){localStorage.removeItem(key);location.reload()}};
-load();
-}
-</script>
+
+<dialog id="ask" aria-labelledby="askT"><div class="dlg"><h2 id="askT">Emin misin?</h2><p id="askM" style="margin:0"></p><div class="bar"><button class="btn" type="button" id="askY">Evet</button><button class="btn s" type="button" id="askN">Vazgeç</button></div></div></dialog>
+
+<script type="application/json" id="seed">{"guncelleme": "2026-12-14", "whatsapp": "905312172607", "telefon": "0 531 217 26 07", "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA", "instagram": "donerkosesi", "duyuru": "", "not_fiyat": "Fiyatı null olan seçenekler sitede görünmez. Fiyat yazınca otomatik görünür. aktif:false olan ürün gizlenir. saatler: Pazartesiden pazara 7 gün, her gün [\"11:00\",\"23:00\"] ya da kapalı gün için null; saatler null ise sitede saat gösterilmez. Kategoride gorsel:false ise o kategorinin kartlarında fotoğraf gösterilmez. duyuru dolu ise sitenin üstünde şerit olarak görünür. Bir üründe fotoYok:true ise o ürünün kartında fotoğraf gösterilmez. kvkk: KVKK sayfasındaki işletme bilgileri. unvan boşsa “Döner Köşesi” yazılır, adres boşsa ana adres kullanılır, saklama boşsa 30 gün yazılır; eposta, kep, vergi ve mersis boşsa o satırlar gizlenir. Bir üründe tukendi:true ise ürün menüde soluk görünür, “Tükendi” yazar ve sipariş alınmaz.", "ekmekler": [{"id": "lavas", "ad": "Lavaş", "fiyat": 0}, {"id": "ucceyrek", "ad": "Üç çeyrek ekmek", "fiyat": 15}, {"id": "tam", "ad": "Tam ekmek", "fiyat": 20}], "ekstralar": [{"id": "cheddar", "ad": "Ekstra cheddar", "fiyat": 30}, {"id": "kasar", "ad": "Ekstra kaşar", "fiyat": 30}, {"id": "lavas", "ad": "Çift lavaş", "fiyat": 20}, {"id": "acili", "ad": "Acılı", "fiyat": 0}], "kategoriler": [{"id": "tavuk", "ad": "Tavuk Döner", "gorsel": false}, {"id": "et", "ad": "Et Döner", "gorsel": false}, {"id": "ekmek", "ad": "Ekmek Arası", "gorsel": false}, {"id": "diger", "ad": "Patso & Patates", "gorsel": true}, {"id": "icecek", "ad": "İçecekler", "gorsel": false}, {"id": "tatli", "ad": "Tatlı", "gorsel": true}], "urunler": [{"id": "hatay", "kategori": "tavuk", "ad": "Hatay Usulü Tavuk Döner", "aciklama": "Marul, patates, turşu, sarımsaklı mayonez ve domates sosuyla.", "oneCikan": true, "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 160}, {"ad": "100 gr", "fiyat": 180}, {"ad": "150 gr", "fiyat": 220}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Marul", "Patates", "Turşu", "Sarımsaklı mayonez", "Domates sos"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "zurna", "kategori": "tavuk", "ad": "Zurna Dürüm", "aciklama": "Uzun lavaşta bol döner. Marul, patates, turşu, sarımsaklı mayonez, domates sos.", "aktif": true, "secenekler": [{"ad": "150 gr", "fiyat": 320}, {"ad": "200 gr", "fiyat": 370}], "icindekiler": ["Marul", "Patates", "Turşu", "Sarımsaklı mayonez", "Domates sos"], "ekstra": true}, {"id": "ranch", "kategori": "tavuk", "ad": "Ranch Soslu Tavuk Döner", "aciklama": "Marul, patates ve ranch sos ile.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 180}, {"ad": "100 gr", "fiyat": 200}, {"ad": "150 gr", "fiyat": 240}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Marul", "Patates", "Ranch sos"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "burger", "kategori": "tavuk", "ad": "Burger Soslu Tavuk Döner", "aciklama": "Marul, patates ve burger sos ile.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 180}, {"ad": "100 gr", "fiyat": 200}, {"ad": "150 gr", "fiyat": 240}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Marul", "Patates", "Burger sos"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "barbeku", "kategori": "tavuk", "ad": "Barbekü Soslu Tavuk Döner", "aciklama": "Marul, patates ve barbekü sos ile.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 180}, {"ad": "100 gr", "fiyat": 200}, {"ad": "150 gr", "fiyat": 240}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Marul", "Patates", "Barbekü sos"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "pilav-tavuk", "kategori": "tavuk", "ad": "Pilav Üstü Tavuk Döner", "aciklama": "Pilav üstünde tavuk döner; marul, patates, turşu ile.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": null}, {"ad": "100 gr", "fiyat": 260}, {"ad": "150 gr", "fiyat": 310}, {"ad": "200 gr", "fiyat": 375}], "icindekiler": ["Marul", "Patates", "Turşu"], "ekstra": true}, {"id": "et-doner", "kategori": "et", "ad": "Et Döner", "aciklama": "Domates, marul ve soğan ile. Lavaşta ya da ekmek arası.", "aktif": true, "secenekler": [{"ad": "100 gr", "fiyat": 325}, {"ad": "150 gr", "fiyat": 375}, {"ad": "200 gr", "fiyat": 600}], "icindekiler": ["Domates", "Marul", "Soğan"], "ekmek": ["lavas", "ucceyrek", "tam"], "ekstra": true}, {"id": "iskender", "kategori": "et", "ad": "Et İskender", "aciklama": "", "aktif": false, "secenekler": [{"ad": "100 gr", "fiyat": 500}, {"ad": "150 gr", "fiyat": 650}], "icindekiler": []}, {"id": "pilav-et", "kategori": "et", "ad": "Pilav Üstü Et Döner", "aciklama": "Pilav üstünde et döner; domates, soğan ile.", "aktif": true, "secenekler": [{"ad": "100 gr", "fiyat": 425}, {"ad": "150 gr", "fiyat": 500}, {"ad": "200 gr", "fiyat": 680}], "icindekiler": ["Domates", "Soğan"], "ekstra": true}, {"id": "klasik", "kategori": "ekmek", "ad": "Klasik Döner", "aciklama": "Ekmek arası klasik: ketçap, mayonez, domates, marul, soğan.", "aktif": true, "secenekler": [{"ad": "70 gr", "fiyat": 160}, {"ad": "100 gr", "fiyat": 180}, {"ad": "150 gr", "fiyat": 220}, {"ad": "200 gr", "fiyat": null}], "icindekiler": ["Ketçap", "Mayonez", "Domates", "Marul", "Soğan"], "ekmek": ["ucceyrek", "tam"], "ekstra": true}, {"id": "patso", "kategori": "diger", "ad": "Patso Dürüm", "aciklama": "Patates, turşu ve ketçap ile.", "aktif": true, "secenekler": [{"ad": "Porsiyon", "fiyat": 130}], "icindekiler": ["Patates", "Turşu", "Ketçap"], "ekmek": ["lavas", "ucceyrek", "tam"], "fotoYok": true}, {"id": "patates", "kategori": "diger", "ad": "Patates Kızartması", "aciklama": "Porsiyon ya da baharatlı.", "aktif": true, "secenekler": [{"ad": "Porsiyon", "fiyat": 100}, {"ad": "Baharatlı", "fiyat": 110}], "fotoYok": true}, {"id": "pepsi-kutu", "ad": "Pepsi Kutu", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "pepsi-1l", "ad": "Pepsi 1 L", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 100}]}, {"id": "pepsi-25l", "ad": "Pepsi 2,5 L", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 120}]}, {"id": "pepsi-zero-kutu", "ad": "Pepsi Zero Sugar Kutu", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "pepsi-zero-1l", "ad": "Pepsi Zero Sugar 1 L", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 100}]}, {"id": "lipton-mango", "ad": "Lipton Ice Tea Mango", "kategori": "icecek", "aciklama": "330 ml kutu", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "lipton-seftali", "ad": "Lipton Ice Tea Şeftali", "kategori": "icecek", "aciklama": "330 ml kutu", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "yedigun", "ad": "Yedigün Portakal", "kategori": "icecek", "aciklama": "330 ml kutu", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 70}]}, {"id": "uludag-gazoz", "ad": "Uludağ Gazoz", "kategori": "icecek", "aciklama": "Cam şişe", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 50}]}, {"id": "uludag-limonata", "ad": "Uludağ Limonata", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 45}]}, {"id": "uludag-maden-suyu", "ad": "Uludağ Maden Suyu", "kategori": "icecek", "aciklama": "Cam şişe", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 40}]}, {"id": "ayran-175", "ad": "Sütaş Ayran 175 ml", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 25}]}, {"id": "ayran-275", "ad": "Sütaş Ayran 275 ml", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 40}]}, {"id": "salgam", "kategori": "icecek", "ad": "Şalgam", "aktif": true, "secenekler": [{"ad": "Acılı", "fiyat": 45}, {"ad": "Acısız", "fiyat": 45}], "aciklama": "Acılı ya da acısız"}, {"id": "limonata", "kategori": "icecek", "ad": "Limonata", "aktif": true, "secenekler": [{"ad": "Bardak", "fiyat": 50}, {"ad": "1 L", "fiyat": 90}]}, {"id": "su-sural", "ad": "Su", "kategori": "icecek", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 20}]}, {"id": "tatlim", "kategori": "tatli", "ad": "Sütaş Tatlım", "aciklama": "", "aktif": true, "secenekler": [{"ad": "Adet", "fiyat": 40}]}, {"id": "sutlac", "kategori": "tatli", "ad": "Fırın Sütlaç", "aktif": false, "secenekler": [{"ad": "Adet", "fiyat": null}]}], "subeler": [{"ad": "Kuzeyyaka Şubesi", "adres": "Kuzeyyaka Mahallesi Göksu Caddesi No: 73/A, Kepez / ANTALYA", "apple": "https://maps.apple/p/CcU68qf-jbMidF", "harita": "Kuzeyyaka Mahallesi Göksu Caddesi No:73/A Kepez Antalya", "tel": "0 531 217 26 07", "saatler": null}, {"ad": "Dokuma Şubesi", "adres": "", "apple": "https://maps.apple/p/6yvw-GYemh874~", "harita": "Döner Köşesi Dokuma Antalya", "tel": "0 531 468 51 96", "saatler": null}], "paketUcreti": 0, "kvkk": {"unvan": "", "adres": "", "eposta": "", "kep": "", "vergi": "", "mersis": "", "saklama": "siparişin teslim edilmesinden sonra 30 gün", "tarih": "2026-12-15"}}</script>
+<script src="assets/admin.js"></script>
 </body>
 </html>
