@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /admin.html
-
-# ALAN-ADINIZ yazan yeri kendi alan adınla değiştir (örn. donerkosesi.com)
-Sitemap: https://donerkosesi.github.io/menu/sitemap.xml
