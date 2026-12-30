@@ -1,0 +1,36 @@
+DÖNER KÖŞESİ MENÜ SİTESİ: HANGİ DOSYA NEREYE?
+
+İki ayrı zip var, her biri bir repo:
+
+1) benim-repom.zip  ->  SENİN reponda (github.com/suleymanckr07/menu-kontrol)
+   Bu dosyalar zaten şu an senin reponda, birebir aynısı. Yüklemen gerekmiyor; yedek olarak dursun.
+   Sitenin her şeyi burada:
+   - site-index.html   : ana sayfanın tasarımı ve yazıları
+   - site-kvkk.html    : KVKK sayfası
+   - fiyatlar.json     : menü, ürünler, fiyatlar, şubeler, duyuru
+   - durum.json        : siteyi aç/kapa ("acik": true / false)
+   - gorseller/        : ürün fotoğrafları
+   - hero-760.webp, hero-1200.webp, kartlar.webp : sayfadaki büyük görseller
+   - admin.html        : ürün ve fiyatları formla düzenleme ekranı
+   - onizleme/         : siteyi kendi adresinden görmek için önizleme
+   - yazı tipleri (.woff2), ikonlar, README.md (kullanım kılavuzu)
+
+2) menu-reposu.zip  ->  DİĞER hesaptaki menü reposu (donerkosesi.github.io/menu)
+   O repoda SADECE bu 13 dosya olmalı:
+   index.html, kvkk.html, kontrol.js, 404.html, favicon.ico, favicon.svg,
+   apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest,
+   robots.txt, sitemap.xml, og.jpg
+   (varsa CNAME dosyası da kalsın)
+
+   Yapılacak:
+   a) Bu 13 dosyayı menü reposuna yükle (aynı adlı olanların üzerine yazar).
+   b) Listede OLMAYAN her şeyi menü reposundan sil:
+      fiyatlar.json, admin.html, bütün .webp fotoğraflar, hero.jpg, kartlar.png,
+      bütün .woff2 yazı tipleri, LICENSE-Inter.txt, LISANS.txt, urun.svg, urunler
+
+   Bundan sonra menü reposuna bir daha dokunman gerekmez. Her değişikliği kendi reponda yaparsın.
+
+ÖNEMLİ
+- menu-main.zip içindeki fiyatlar.json 15.12.2026 tarihli. Sitede ondan sonra fiyat değiştirdiysen,
+  menü reposundaki güncel fiyatlar.json'u silmeden önce indir ve kendi reponda olanın yerine yükle.
+- Ayrıntılı kullanım (fiyat, fotoğraf, tasarım, aç/kapa): benim-repom içindeki README.md.
